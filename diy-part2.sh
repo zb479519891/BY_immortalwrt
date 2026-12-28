@@ -21,3 +21,6 @@
 
 # 临时禁用 mihomo 的 UPX 压缩，避免因 host/bin/upx 缺失导致编译失败
 sed -i '\|$(STAGING_DIR_HOST)/bin/upx --lzma --best|d' feeds/helloworld/mihomo/Makefile
+
+# Update the stale Cargo vendor archive checksum for shadowsocks-rust 1.24.0.
+sed -i 's/^PKG_HASH:=27ab5b2afac5dbd037e08767efada6ca38a6a64e72ce05358f7ca7fe9e4ca895$/PKG_HASH:=542396b6facd6af130920fe792a57df2c6d8be08e5eadcf5e87806ee4d6c30f9/' feeds/packages/net/shadowsocks-rust/Makefile
